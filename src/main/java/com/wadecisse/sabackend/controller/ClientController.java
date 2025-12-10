@@ -1,5 +1,6 @@
 package com.wadecisse.sabackend.controller;
 
+import com.wadecisse.sabackend.dto.ClientDTO;
 import com.wadecisse.sabackend.dto.ErrorEntity;
 import com.wadecisse.sabackend.entites.Client;
 import com.wadecisse.sabackend.service.ClientService;
@@ -10,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.stream.Stream;
 
 import static org.springframework.http.HttpStatus.BAD_REQUEST;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
@@ -28,7 +30,7 @@ public class ClientController {
         this.clientService.creer(client);
     }
     @GetMapping(produces = APPLICATION_JSON_VALUE)
-    public List<Client> recercher(){
+    public Stream<ClientDTO> recercher(){
         return this.clientService.rechercer();
     }
     //Premier methode pour gerer les exception
